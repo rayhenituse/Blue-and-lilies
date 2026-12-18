@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Pink Lily | Created for You</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    background: linear-gradient(
+        135deg,
+        #EAF3F8,
+        #F4EFE4,
+        #E5EDF3
+    );
+    font-family: Georgia, serif;
+    color: #687784;
+    text-align: center;
+}
+
+.container {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 45px 25px;
+    background: #FFFEFA;
+    border-radius: 30px;
+    box-shadow: 0 10px 35px rgba(90,110,130,0.10);
+}
+
+.top-text {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #8A9BA7;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #647F94;
+    font-size: clamp(35px, 7vw, 60px);
+    margin: 12px 0;
+}
+
+.intro {
+    max-width: 650px;
+    margin: 20px auto;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* PINK LILY */
+
+.flower-area {
+    margin: 55px auto 30px;
+}
+
+.flower {
+    position: relative;
+    width: 220px;
+    height: 245px;
+    margin: auto;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    display: block;
+}
+
+.stem {
+    position: absolute;
+    width: 7px;
+    height: 125px;
+    background: #829C7F;
+    left: 106px;
+    top: 103px;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.leaf {
+    position: absolute;
+    width: 48px;
+    height: 23px;
+    background: #91AA88;
+    border-radius: 100% 0 100% 0;
+    z-index: 2;
+}
+
+.leaf.left {
+    left: 55px;
+    top: 180px;
+    transform: rotate(20deg);
+}
+
+.leaf.right {
+    left: 112px;
+    top: 155px;
+    transform: rotate(155deg);
+}
+
+.bloom {
+    position: absolute;
+    width: 150px;
+    height: 145px;
+    left: 35px;
+    top: 10px;
+    z-index: 3;
+    transition: transform 0.7s ease;
+}
+
+.petal {
+    position: absolute;
+    width: 62px;
+    height: 105px;
+    left: 44px;
+    top: 15px;
+    background: linear-gradient(
+        150deg,
+        #FBE1E9,
+        #EBAFC2,
+        #D987A6
+    );
+    border-radius: 55% 55% 45% 45%;
+    transform-origin: 50% 85%;
+    box-shadow: inset 0 0 9px rgba(255,255,255,0.45);
+    transition: transform 0.85s ease;
+}
+
+.petal:nth-child(1) {
+    transform: rotate(0deg) scale(0.85);
+}
+
+.petal:nth-child(2) {
+    transform: rotate(60deg) scale(0.85);
+}
+
+.petal:nth-child(3) {
+    transform: rotate(120deg) scale(0.85);
+}
+
+.petal:nth-child(4) {
+    transform: rotate(180deg) scale(0.85);
+}
+
+.petal:nth-child(5) {
+    transform: rotate(240deg) scale(0.85);
+}
+
+.petal:nth-child(6) {
+    transform: rotate(300deg) scale(0.85);
+}
+
+.flower.open .petal:nth-child(1) {
+    transform: rotate(-12deg) scale(1);
+}
+
+.flower.open .petal:nth-child(2) {
+    transform: rotate(48deg) scale(1);
+}
+
+.flower.open .petal:nth-child(3) {
+    transform: rotate(108deg) scale(1);
+}
+
+.flower.open .petal:nth-child(4) {
+    transform: rotate(168deg) scale(1);
+}
+
+.flower.open .petal:nth-child(5) {
+    transform: rotate(228deg) scale(1);
+}
+
+.flower.open .petal:nth-child(6) {
+    transform: rotate(288deg) scale(1);
+}
+
+.flower-center {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #D7A84F;
+    border-radius: 50%;
+    left: 66px;
+    top: 65px;
+    z-index: 5;
+}
+
+.flower-hint {
+    color: #A77E8C;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* REVEALED NOTE */
+
+.note {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 0 25px;
+    background: #F8E8ED;
+    border-radius: 18px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        max-height 1s ease,
+        opacity 0.7s ease,
+        padding 0.7s ease;
+}
+
+.note.show {
+    max-height: 350px;
+    opacity: 1;
+    padding: 28px 25px;
+}
+
+.note h2 {
+    color: #B97891;
+    font-size: 25px;
+}
+
+.note p {
+    color: #806E76;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* MIDDLE MESSAGE */
+
+.middle-message {
+    background: #F4EFE4;
+    padding: 25px;
+    border-radius: 18px;
+    margin: 35px auto;
+    text-align: left;
+    max-width: 680px;
+}
+
+.middle-message p {
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+/* INTERACTIVE BUTTONS */
+
+.message-card {
+    background: #EAF3F8;
+    padding: 25px;
+    border-radius: 18px;
+    margin: 35px auto;
+    max-width: 650px;
+    min-height: 145px;
+}
+
+.message-card h2 {
+    color: #647F94;
+    font-size: 24px;
+}
+
+.message-card p {
+    line-height: 1.9;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 30px auto;
+}
+
+.buttons button {
+    border: none;
+    border-radius: 30px;
+    padding: 15px 22px;
+    background: #EAF3F8;
+    color: #647F94;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.buttons button:hover {
+    background: #C9DFEC;
+    transform: translateY(-3px);
+}
+
+.buttons button.active {
+    background: #829CAD;
+    color: white;
+}
+
+/* PROMISE */
+
+.divider {
+    border: none;
+    border-top: 1px solid #E8E5DD;
+    margin: 40px 0;
+}
+
+.promise h2 {
+    color: #647F94;
+    font-size: 27px;
+}
+
+.promise p {
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* FOOTER */
+
+footer {
+    margin: 30px auto;
+    font-size: 13px;
+    color: #829CAD;
+}
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 35px 18px;
+    }
+
+    .intro {
+        font-size: 16px;
+    }
+
+    .buttons button {
+        width: 100%;
+    }
+
+    .middle-message {
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-text">
+    A little corner of the internet
+</div>
+
+<main class="container">
+
+    <!-- WELCOME -->
+
+    <h1>Created only for you ♡</h1>
+
+    <p class="intro">
+        I made this little corner just for you.
+        No pressure, no big expectations.
+        Just a few words from someone who cares
+        and wants to make things right.
+    </p>
+
+
+    <!-- PINK LILY -->
+
+    <div class="flower-area">
+
+        <button class="flower"
+                id="flower"
+                onclick="openFlower()"
+                aria-label="Open the pink lily">
+
+            <div class="stem"></div>
+
+            <div class="leaf left"></div>
+            <div class="leaf right"></div>
+
+            <div class="bloom">
+
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+
+                <div class="flower-center"></div>
+
+            </div>
+
+        </button>
+
+        <p class="flower-hint" id="flower-hint">
+            Tap the lily to reveal your note ♡
+        </p>
+
+    </div>
+
+
+    <!-- NOTE -->
+
+    <section class="note" id="note">
+
+        <h2>A little note for you ♡</h2>
+
+        <p>
+            Wherever you go, my eyes follow.
+            I was never unaffected.
+            Being nonchalant is boring.
+        </p>
+
+    </section>
+
+
+    <!-- MIDDLE MESSAGE -->
+
+    <section class="middle-message">
+
+        <p>Well, it's been days since we talked. Not complaining about that but I just wanted to say that being a jerk won't help either.
+
+You can talk to me. I know, I am not the problem. My attitude might be.
+
+Either way, talking won't hurt.
+
+If there is something we can talk about.
+
+You know, your exams were going on so I thought maybe I just shouldn't text.
+
+Later, I realised completely blocking contact isn't a way to help you; it just makes it all difficult to rebuild again.
+
+Not to be dramatic but the thing is no matter what my eyes look towards the way you went.
+
+I am not exactly that unaffected by all this. Though, this one, ain't meant to make either of us feel guilty.
+
+To make at least one side clear. I want to put in effort for you, so I will. You are worth it.</p>
+
+    </section>
+
+
+    <!-- MESSAGE BUTTONS -->
+
+    <div class="message-card">
+
+        <h2 id="message-title">
+            A little something ♡
+        </h2>
+
+        <p id="message">
+            Choose a button below to discover
+            another little message.
+        </p>
+
+    </div>
+
+
+    <div class="buttons">
+
+        <button onclick="showMessage('reminder', this)">
+            A gentle reminder ☁
+        </button>
+
+        <button onclick="showMessage('warmth', this)">
+            A little warmth ♡
+        </button>
+
+        <button onclick="showMessage('lily', this)">
+            A pink lily for you 🌷
+        </button>
+
+    </div>
+
+
+    <hr class="divider">
+
+
+    <!-- PROMISE -->
+
+    <section class="promise">
+
+        <h2>A small promise</h2>
+
+        <p>
+            I will think about what went wrong
+            and talk instead of avoiding it all.
+            I will understand what you want at the time.
+            I will try to do all under my control.
+            I will try to love you the way you deserve.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer>
+    Made with a little courage and a lot of care ♡
+    <br><br>
+    🌷 A Pink Lily 🌷
+</footer>
+
+
+<script>
+
+/* OPEN THE LILY */
+
+function openFlower() {
+
+    const flower =
+        document.getElementById("flower");
+
+    const note =
+        document.getElementById("note");
+
+    const hint =
+        document.getElementById("flower-hint");
+
+    flower.classList.toggle("open");
+
+    note.classList.toggle("show");
+
+    if (note.classList.contains("show")) {
+
+        hint.innerText =
+            "A little note, just for you ♡";
+
+        setTimeout(function() {
+            note.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }, 400);
+
+    } else {
+
+        hint.innerText =
+            "Tap the lily to reveal your note ♡";
+
+    }
+
+}
+
+
+/* MESSAGE BUTTONS */
+
+function showMessage(type, button) {
+
+    const title =
+        document.getElementById("message-title");
+
+    const message =
+        document.getElementById("message");
+
+    const buttons =
+        document.querySelectorAll(".buttons button");
+
+    buttons.forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+
+    if (type === "reminder") {
+
+        title.innerText =
+            "A gentle reminder ☁";
+
+        message.innerText =
+            "Not asking for answers today. " +
+            "I just wanted to be clear. " +
+            "You are worth the efforts I want to put in.";
+
+    }
+
+    else if (type === "warmth") {
+
+        title.innerText =
+            "A little warmth ♡";
+
+        message.innerText =
+            "Sending a little warmth your way. " +
+            "I hope today is gentle with you.";
+
+    }
+
+    else if (type === "lily") {
+
+        title.innerText =
+            "A pink lily for you 🌷";
+
+        message.innerText =
+            "A little flower, just for you. " +
+            "May it remind you that there is " +
+            "always room for something beautiful. 🌷";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
