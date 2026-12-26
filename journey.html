@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e9e4d1" />
+  <title>Journey of My Love for You 🌷</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+    :root {
+      --paper: #f4f0df;
+      --ink: #625c4c;
+      --muted: #8a806d;
+      --rose: #b97870;
+      --line: rgba(117, 112, 91, .15);
+      --shadow: rgba(62, 52, 37, .18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background-color: #e9e4d1;
+      background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .page-wrap {
+      width: min(920px, calc(100% - 34px));
+      margin: 42px auto 70px;
+      position: relative;
+    }
+
+    .paper {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(30px, 7vw, 76px) clamp(24px, 8vw, 88px) 76px;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, rgba(120,112,91,.105) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(120,112,91,.105) 1px, transparent 1px),
+        radial-gradient(ellipse at 15% 12%, rgba(255,255,255,.55), transparent 45%),
+        radial-gradient(ellipse at 90% 80%, rgba(188,164,126,.12), transparent 40%);
+      background-size: 38px 38px, 38px 38px, auto, auto;
+      box-shadow: 0 18px 50px var(--shadow), 0 2px 6px rgba(62,52,37,.1);
+      clip-path: polygon(0 0, 99% .4%, 100% 1.3%, 99.5% 2.2%, 100% 3.2%, 99.6% 4.4%, 100% 5.5%, 99.7% 6.7%, 100% 100%, 1% 99.7%, 0 98.8%, .5% 97.6%, 0 96.5%);
+      overflow: hidden;
+    }
+
+    .paper::before, .paper::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .paper::before {
+      inset: 0;
+      opacity: .36;
+      background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(119,101,75,.025) 6px 7px);
+    }
+    .paper::after {
+      width: 240px;
+      height: 240px;
+      right: -115px;
+      top: -125px;
+      border-radius: 50%;
+      background: #c8a77c;
+      opacity: .16;
+      filter: blur(2px);
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 15px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid rgba(105,94,72,.25);
+      color: #8a806d;
+      font-size: 14px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .topline span:last-child { font-style: italic; text-transform: none; letter-spacing: .04em; }
+
+    .heading { text-align: center; margin: 0 auto 44px; max-width: 650px; }
+    .eyebrow {
+      color: var(--rose);
+      font-size: 14px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(34px, 6vw, 57px);
+      font-weight: 500;
+      line-height: 1.12;
+      margin: 0;
+      color: #655b49;
+    }
+    .subtitle { margin-top: 15px; font-size: 19px; font-style: italic; color: var(--muted); }
+    .ornament { color: var(--rose); font-size: 22px; letter-spacing: .45em; margin-top: 22px; }
+
+    .quote {
+      max-width: 650px;
+      margin: 0 auto 43px;
+      padding: 18px 24px;
+      border-top: 1px solid rgba(155,119,103,.35);
+      border-bottom: 1px solid rgba(155,119,103,.35);
+      text-align: center;
+      font-size: clamp(19px, 2.7vw, 23px);
+      font-style: italic;
+      line-height: 1.55;
+      color: #716955;
+    }
+    .quote small { display: block; margin-top: 8px; font-size: 15px; font-style: normal; color: #9b8974; }
+
+    .entry { position: relative; z-index: 1; max-width: 710px; margin: 0 auto; }
+    .entry p {
+      font-size: clamp(19px, 2.5vw, 23px);
+      line-height: 1.52;
+      font-style: italic;
+      margin: 0 0 24px;
+      text-wrap: pretty;
+    }
+    .entry p.spaced { margin-top: 42px; }
+    .entry .date {
+      display: inline-block;
+      margin: 12px 0 18px;
+      padding: 5px 13px 7px;
+      background: rgba(183,120,112,.13);
+      color: #9a6d63;
+      border-left: 2px solid #bd8c7d;
+      font-size: 17px;
+      font-style: italic;
+      letter-spacing: .04em;
+    }
+    .dialogue { color: #87745e; }
+    .divider {
+      text-align: center;
+      color: #b47b72;
+      letter-spacing: .7em;
+      margin: 42px 0;
+      font-size: 19px;
+    }
+    .closing {
+      margin-top: 42px !important;
+      text-align: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(23px, 3vw, 29px) !important;
+      color: #806b59;
+    }
+    .signature {
+      text-align: center;
+      margin-top: 18px;
+      color: #a17b70;
+      font-size: 25px;
+      letter-spacing: .12em;
+    }
+
+    .sticker {
+      position: absolute;
+      pointer-events: none;
+      opacity: .9;
+      z-index: 0;
+      filter: drop-shadow(1px 3px 2px rgba(69,54,37,.12));
+    }
+    .rose-sticker { width: clamp(105px, 19vw, 185px); right: 2%; bottom: 150px; transform: rotate(7deg); }
+    .flower-top { width: 105px; left: -22px; top: 230px; transform: rotate(-19deg); opacity: .35; }
+    .tape {
+      position: absolute;
+      width: 112px;
+      height: 27px;
+      background: rgba(185,151,108,.34);
+      top: 22px;
+      right: 34px;
+      transform: rotate(34deg);
+      box-shadow: 0 1px 2px rgba(80,60,40,.08);
+      z-index: 2;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 38px;
+      color: #998d78;
+      font-size: 14px;
+      letter-spacing: .08em;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      border: 1px solid rgba(111,91,68,.28);
+      background: rgba(244,240,223,.92);
+      color: #766955;
+      padding: 10px 15px;
+      border-radius: 30px;
+      font: 16px 'Cormorant Garamond', Georgia, serif;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(62,52,37,.12);
+      transition: transform .2s, background .2s;
+    }
+    .back-to-top:hover { transform: translateY(-3px); background: #fff9e9; }
+
+    @media (max-width: 560px) {
+      .page-wrap { width: calc(100% - 16px); margin: 12px auto 34px; }
+      .paper { padding: 28px 22px 55px; }
+      .topline { margin-bottom: 29px; font-size: 11px; }
+      .entry p { line-height: 1.48; }
+      .rose-sticker { right: -3%; bottom: 120px; opacity: .65; }
+      .flower-top { left: -34px; }
+      .tape { right: 20px; width: 80px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ornament { animation: float 4s ease-in-out infinite; }
+      @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    }
+  </style>
+</head>
+<body id="top">
+  <main class="page-wrap">
+    <article class="paper">
+      <div class="tape" aria-hidden="true"></div>
+
+      <!-- Small botanical line illustration -->
+      <svg class="sticker flower-top" viewBox="0 0 130 180" fill="none" aria-hidden="true">
+        <path d="M62 174 C60 130 67 89 72 39" stroke="#7d8060" stroke-width="2.2"/>
+        <path d="M65 120 C36 111 22 91 20 72 C45 77 61 94 65 120Z" fill="#879071" opacity=".55"/>
+        <path d="M67 96 C91 84 105 64 104 44 C82 51 69 70 67 96Z" fill="#879071" opacity=".55"/>
+        <g fill="#bd8178" opacity=".75">
+          <ellipse cx="71" cy="30" rx="12" ry="22"/><ellipse cx="51" cy="38" rx="12" ry="21" transform="rotate(-48 51 38)"/>
+          <ellipse cx="89" cy="39" rx="12" ry="21" transform="rotate(48 89 39)"/><ellipse cx="57" cy="57" rx="11" ry="19" transform="rotate(-105 57 57)"/>
+          <ellipse cx="85" cy="58" rx="11" ry="19" transform="rotate(105 85 58)"/>
+        </g><circle cx="72" cy="45" r="9" fill="#d8b77e"/>
+      </svg>
+
+      <div class="topline"><span>25 December 2026</span><span>a page from my diary</span></div>
+
+      <header class="heading">
+        <div class="eyebrow">a little piece of us</div>
+        <h1>Journey of My<br />Love for You</h1>
+        <div class="subtitle">Some things are remembered by the heart.</div>
+        <div class="ornament">✧ &nbsp; 🌷 &nbsp; ✧</div>
+      </header>
+
+      <blockquote class="quote">
+        “Love can change you for good or destroy you for nothing.”
+        <small>— by me</small>
+      </blockquote>
+
+      <section class="entry">
+        <p>If someone had asked me a few weeks ago whether I loved you, honestly, I would’ve said no.</p>
+
+        <p>I have face blindness. I can't usually remember faces if they’re complex. Maybe my brain found yours complex—or just another face—and decided not to remember it. It might be because you would always look the other way or down whenever I tried to get a good look at you.</p>
+
+        <p class="spaced dialogue">“Just another student.”</p>
+        <p class="dialogue">— What are we now? Complicated.</p>
+
+        <p class="spaced">You followed my ID...</p>
+        <p class="dialogue">“Oh, isn't that the head boy?” I accepted and followed you back.</p>
+
+        <p class="spaced">How do I remember you even though I couldn’t process your face? Well, you were quite the talk, love. Remember the day you were discussing something with the chemistry teacher? Well, I do. I grew suspicious that very second. You wouldn't dare look my way. Of course, it was weird—or, if I may correct myself... adorable.</p>
+
+        <p class="spaced">Continuing...</p>
+        <p>We started talking after you replied to my story or note?</p>
+        <p>Blame my bad memory; I can't remember the details.</p>
+        <p class="dialogue">“Oh, he actually does want to talk.”</p>
+
+        <p class="spaced">After that, days passed, and we were talking for hours—four hours... (I knew what you felt.) A lot, isn't it? Not that we ever had the time or heart to count the minutes.</p>
+
+        <div class="date">October 5th, 2026</div>
+        <p>Soon after, you were sure in a hurry when you confessed. It was silly and cute. I was surprised you actually managed to confess.</p>
+
+        <p class="spaced">Soon after, I thought all the talking was pressuring me... you know, the dates and stuff.</p>
+        <p class="dialogue">“I think I should give it a try.” — October 10th, 2026</p>
+
+        <p>I texted you to pick me up after the NGO work was done. I liked it. Loved it.</p>
+        <p>Though our feelings were a lot different: you thought, “She is the one.” I thought, “He isn't that bad.”</p>
+
+        <p class="spaced">Can you blame me? From my point of view, you were one of my admirers and the first one who actually managed to confess.</p>
+
+        <p class="spaced">Days passed, and the calls were annoying me because I was never the type to call. Though, was that really annoyance, or was it just me, unable to accept that I was actually starting to slip?</p>
+
+        <div class="divider">· &nbsp; ✧ &nbsp; ·</div>
+
+        <p>Even though I’m forgetful, somehow I remembered details I never could have remembered all at once if it had been someone else.</p>
+        <p>Then came the constant meetups. I honestly had no idea why you liked seeing me so much. At the time, I thought quite lowly of myself. Just a pretty face. I know I’m far more than that, but well, that’s only now.</p>
+
+        <p class="spaced">You played the catalyst here, love.</p>
+
+        <p class="spaced">Day by day, I don't even remember when you made me so... yours? I don't know what to call it. I didn't feel the need to protect myself by hiding my feelings and calling it all cringe. When did it happen? I don't remember. I believe you don't either.</p>
+
+        <p class="spaced">Whatever tide it was, I feel like I can imagine how you felt, though fortunately for me, I felt it when we were both in love—unlike you, who began when it was just you.</p>
+
+        <p class="spaced">I love you for not leaving. I love you for being here. I love you for existing. I love you for your presence. I love you for your understanding. I love you for your cuteness. I love you for your personality. I love you for how you tried to change yourself after us, even if you might not have noticed. I love you for caring. I love you for nothing. I love you for everything.</p>
+
+        <p class="closing">You made my life a lot more beautiful, my love.</p>
+        <p class="closing">It all sounds like a vow. Honestly, not so bad. It might just turn into one, one day. 🌷✨</p>
+
+        <p class="spaced">I still feel a lot insecure about a few things, like my looks. Well, honestly, I think I will overcome that soon as well.</p>
+        <div class="signature">with love, always ♡</div>
+      </section>
+
+      <!-- Decorative rose illustration -->
+      <svg class="sticker rose-sticker" viewBox="0 0 190 250" fill="none" aria-hidden="true">
+        <path d="M95 244 C99 198 93 151 110 103" stroke="#65734f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M97 195 C62 194 43 170 40 144 C72 148 91 165 97 195Z" fill="#74835d"/>
+        <path d="M101 163 C133 155 151 131 151 106 C123 112 106 132 101 163Z" fill="#82906a"/>
+        <path d="M107 111 C82 102 73 78 82 57 C105 68 115 87 107 111Z" fill="#a86f65"/>
+        <g fill="#c98c80" stroke="#a96f67" stroke-width="1.2">
+          <ellipse cx="98" cy="49" rx="19" ry="34"/>
+          <ellipse cx="70" cy="63" rx="19" ry="31" transform="rotate(-48 70 63)"/>
+          <ellipse cx="126" cy="65" rx="19" ry="31" transform="rotate(48 126 65)"/>
+          <ellipse cx="77" cy="91" rx="17" ry="29" transform="rotate(-105 77 91)"/>
+          <ellipse cx="119" cy="91" rx="17" ry="29" transform="rotate(105 119 91)"/>
+          <ellipse cx="98" cy="91" rx="18" ry="27"/>
+        </g>
+        <path d="M98 76 C84 67 90 49 102 53 C113 57 108 72 98 76Z" fill="#e2b58c"/>
+        <path d="M98 76 C101 65 113 65 114 76 C115 86 103 91 98 76Z" fill="#e2b58c"/>
+        <path d="M95 109 C83 126 84 139 96 147" stroke="#6d7c55" stroke-width="2"/>
+      </svg>
+    </article>
+    <div class="footer-note">kept between these pages &nbsp; ✧ &nbsp; 25 · 12 · 2026</div>
+  </main>
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑ &nbsp; top</a>
+</body>
+</html>
